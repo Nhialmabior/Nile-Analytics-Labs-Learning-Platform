@@ -574,3 +574,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
+
+
+/* Password recovery screens */
+.forgot-password-link{justify-self:end;color:var(--blue);font-size:11px;font-weight:700}
+.forgot-password-link:hover{text-decoration:underline}
+.auth-card .auth-description{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 24px}
+.auth-card .auth-message{margin:14px 0;padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.6}
+.auth-card .auth-message.auth-error{background:#fff1ef;color:#a33c31}
+.auth-card .auth-message.auth-success{background:#edf8f3;color:#176548}
+.auth-card .auth-actions{display:grid;gap:12px;margin-top:20px}
+.auth-card .auth-secondary-link{display:block;text-align:center;color:var(--blue);font-size:12px;font-weight:700}
+.auth-card .auth-secondary-link:hover{text-decoration:underline}
+.auth-card .auth-form-note{margin:14px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.auth-card button:disabled{opacity:.65;cursor:wait;transform:none}
