@@ -13,6 +13,7 @@ export function AuthProvider({ children }) {
   const [idleWarning, setIdleWarning] = useState(false)
   const [idleRemaining, setIdleRemaining] = useState(IDLE_WARNING_MS)
   const [sessionExpired, setSessionExpired] = useState(false)
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false)
   const lastActivityRef = useRef(Date.now())
 
   useEffect(() => {
@@ -54,6 +55,8 @@ export function AuthProvider({ children }) {
       if (!active) return
       setSession(nextSession)
       setLoading(true)
+      if (event === 'PASSWORD_RECOVERY') setIsPasswordRecovery(true)
+      if (event === 'SIGNED_OUT') setIsPasswordRecovery(false)
       if (event === 'SIGNED_IN') {
         setSessionExpired(false)
         lastActivityRef.current = Date.now()
@@ -193,6 +196,8 @@ export function AuthProvider({ children }) {
     idleWarning,
     idleRemaining,
     sessionExpired,
+    isPasswordRecovery,
+    clearPasswordRecovery: () => setIsPasswordRecovery(false),
     staySignedIn,
     refreshProfile,
     signOut: () => supabase.auth.signOut({ scope: 'local' })
